@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipping eBook Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Flipping eBook Builder</h1>
+            <p>Create interactive ebooks with page-flipping effects</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Controls -->
+            <aside class="control-panel">
+                <section class="upload-section">
+                    <h2>Upload Content</h2>
+
+                    <div class="upload-group">
+                        <label for="image-upload" class="upload-label">
+                            <span>📷 Upload Images</span>
+                            <input type="file" id="image-upload" accept="image/*" multiple>
+                        </label>
+                    </div>
+
+                    <div class="upload-group">
+                        <label for="word-upload" class="upload-label">
+                            <span>📄 Upload Word Document</span>
+                            <input type="file" id="word-upload" accept=".doc,.docx">
+                        </label>
+                    </div>
+
+                    <div class="upload-group">
+                        <label for="pdf-upload" class="upload-label">
+                            <span>📑 Upload PDF</span>
+                            <input type="file" id="pdf-upload" accept=".pdf">
+                        </label>
+                    </div>
+                </section>
+
+                <section class="text-controls">
+                    <h2>Text Styling</h2>
+
+                    <div class="control-group">
+                        <label for="font-family">Font Family</label>
+                        <select id="font-family">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="Georgia, serif">Georgia</option>
+                            <option value="'Times New Roman', serif">Times New Roman</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="Verdana, sans-serif">Verdana</option>
+                            <option value="'Comic Sans MS', cursive">Comic Sans</option>
+                            <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                            <option value="'Palatino Linotype', serif">Palatino</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="font-size">Font Size: <span id="font-size-value">16</span>px</label>
+                        <input type="range" id="font-size" min="10" max="36" value="16" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="line-height">Line Height: <span id="line-height-value">1.6</span></label>
+                        <input type="range" id="line-height" min="1.0" max="3.0" value="1.6" step="0.1">
+                    </div>
+                </section>
+
+                <section class="page-management">
+                    <h2>Page Management</h2>
+                    <div class="page-list" id="page-list">
+                        <!-- Pages will be listed here -->
+                    </div>
+                    <button class="btn btn-primary" id="add-page-btn">+ Add New Page</button>
+                </section>
+
+                <section class="export-section">
+                    <h2>Export</h2>
+                    <button class="btn btn-success" id="export-html-btn">💾 Export as HTML</button>
+                    <button class="btn btn-success" id="save-project-btn">📦 Save Project</button>
+                </section>
+            </aside>
+
+            <!-- Center Panel: Book Preview -->
+            <main class="book-container">
+                <div class="book-wrapper">
+                    <div id="flipbook" class="flipbook">
+                        <!-- Pages will be dynamically added here -->
+                    </div>
+                </div>
+
+                <div class="book-controls">
+                    <button class="btn" id="prev-page">◄ Previous</button>
+                    <span class="page-indicator">Page <span id="current-page">1</span> of <span id="total-pages">1</span></span>
+                    <button class="btn" id="next-page">Next ►</button>
+                </div>
+            </main>
+
+            <!-- Right Panel: Page Editor -->
+            <aside class="editor-panel">
+                <h2>Page Editor</h2>
+                <div class="current-page-info">
+                    <p>Editing: <strong>Page <span id="editing-page-num">1</span></strong></p>
+                </div>
+
+                <div class="editor-section">
+                    <label for="page-content">Page Content</label>
+                    <textarea id="page-content" rows="10" placeholder="Enter text content for this page..."></textarea>
+                </div>
+
+                <div class="media-section">
+                    <h3>Media for This Page</h3>
+
+                    <div class="upload-group">
+                        <label for="page-image-upload" class="upload-label">
+                            <span>🖼️ Upload Image</span>
+                            <input type="file" id="page-image-upload" accept="image/*">
+                        </label>
+                    </div>
+
+                    <div class="upload-group">
+                        <label for="page-audio-upload" class="upload-label">
+                            <span>🎵 Upload Audio (MP3)</span>
+                            <input type="file" id="page-audio-upload" accept=".mp3,audio/*">
+                        </label>
+                    </div>
+
+                    <div class="upload-group">
+                        <label for="page-video-upload" class="upload-label">
+                            <span>🎥 Upload Video (MP4)</span>
+                            <input type="file" id="page-video-upload" accept=".mp4,video/*">
+                        </label>
+                    </div>
+
+                    <div class="media-preview" id="media-preview">
+                        <!-- Media previews will appear here -->
+                    </div>
+                </div>
+
+                <div class="narration-section">
+                    <h3>Narration</h3>
+
+                    <div class="narration-options">
+                        <label>
+                            <input type="radio" name="narration-type" value="none" checked>
+                            No Narration
+                        </label>
+                        <label>
+                            <input type="radio" name="narration-type" value="tts">
+                            Text-to-Speech
+                        </label>
+                        <label>
+                            <input type="radio" name="narration-type" value="upload">
+                            Upload Narration
+                        </label>
+                    </div>
+
+                    <div id="tts-controls" class="hidden">
+                        <label for="tts-voice">Voice</label>
+                        <select id="tts-voice">
+                            <!-- Will be populated with available voices -->
+                        </select>
+                        <button class="btn" id="preview-tts-btn">▶ Preview</button>
+                        <button class="btn btn-primary" id="generate-tts-btn">Generate Narration</button>
+                    </div>
+
+                    <div id="upload-narration-controls" class="hidden">
+                        <label for="narration-upload" class="upload-label">
+                            <span>🎤 Upload Narration Audio</span>
+                            <input type="file" id="narration-upload" accept=".mp3,audio/*">
+                        </label>
+                    </div>
+
+                    <div class="narration-preview" id="narration-preview">
+                        <!-- Narration player will appear here -->
+                    </div>
+                </div>
+
+                <div class="editor-actions">
+                    <button class="btn btn-primary" id="update-page-btn">💾 Update Page</button>
+                    <button class="btn btn-danger" id="delete-page-btn">🗑️ Delete Page</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modal for loading -->
+    <div id="loading-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="loader"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
