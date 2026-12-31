@@ -24,7 +24,7 @@ for name, voice in (('Heart', 'af_heart'), ('Bella', 'af_bella')):
     ref = tempfile.NamedTemporaryFile(suffix='.wav', delete=False).name
     sf.write(ref, *kokoro.create(REFERENCE, voice=voice, speed=0.95, lang='en-us'))
     for i, seg in enumerate(segments, 1):
-        samples = model.generate(seg['text'], audio_prompt_path=ref, exaggeration=0.6, cfg_weight=0.4).squeeze().numpy()
+        samples = model.generate(seg['text'], audio_prompt_path=ref, exaggeration=0.85, cfg_weight=0.3).squeeze().numpy()
         rate = model.sr
         print(name, i, '/', len(segments), flush=True)
         wav = io.BytesIO()
